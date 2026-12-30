@@ -1,0 +1,53 @@
+{
+  "name": "khatma",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "KHATMA (ختمة) — a premium Quran Khatma planner, reader and group reading platform.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c green,cyan \"node server/index.mjs\" \"vite\"",
+    "dev:api": "node server/index.mjs",
+    "dev:web": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "cross-env NODE_ENV=production node server/index.mjs",
+    "preview": "vite preview",
+    "fetch:quran": "node scripts/fetch-quran.mjs",
+    "seed:supabase": "node scripts/build-supabase-seed.mjs",
+    "test:api": "node tests/api.test.mjs",
+    "test:e2e": "node tests/e2e.test.mjs",
+    "test:sql": "node tests/sql.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/amiri": "^5.1.0",
+    "@fontsource/amiri-quran": "^5.1.0",
+    "@fontsource/cormorant-garamond": "^5.1.0",
+    "@fontsource/ibm-plex-sans-arabic": "^5.1.0",
+    "@supabase/supabase-js": "^2.47.10",
+    "express": "^4.21.2",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "playwright": "^1.49.1",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
+  }
+}
